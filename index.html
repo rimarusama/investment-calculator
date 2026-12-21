@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Investment calculator</title>
-<meta name="claude:search" content="An Indian investment calculator app with 32 tools in a dark, premium look: black background, warm white and gold numbers. Its main screen compares what the same money could become in an equity mutual fund, gold ETF, debt fund, PPF, FD, NSC, KVP, post office RD or savings account, before and after tax, against inflation. Also SIP, lumpsum, SWP, STP, SIP returns (XIRR), goal planner, cost of delay, CAGR, stock returns, dividend yield, capital gains, government schemes, EPF, NPS, retirement, income tax, HRA, EMI and GST. Phone users switch tools from a bottom bar; desktop users from a searchable sidebar.">
+<meta name="claude:search" content="An Indian investment calculator app with 32 tools in a dark, premium look: black background, warm white and gold numbers. Its main screen compares what the same money could become in an equity mutual fund, gold ETF, debt fund, PPF, FD, NSC, KVP, post office RD or savings account, before and after tax, against inflation. Also SIP, lumpsum, SWP, STP, SIP returns (XIRR), goal planner, cost of delay, CAGR, stock returns, dividend yield, capital gains, government schemes, EPF, NPS, retirement, income tax, HRA, EMI and GST. It opens on a home screen of tiles with search; tap one to open that calculator on its own screen with a back button.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,230 +35,164 @@ button{cursor:pointer}
 
 <style>
 .bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
-.bi{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
-#brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:.01em;white-space:nowrap}
-.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#141210}
+.bi{display:flex;align-items:center;gap:12px;height:60px;max-width:1100px;margin:0 auto;padding-inline:max(16px,3vw)}
+#back{display:none;align-items:center;gap:6px;flex:none;height:44px;padding:0 14px 0 10px;border:1px solid var(--ln);border-radius:22px;background:var(--s1);font-size:15px}
+#back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.in-calc #back{display:flex}
+#brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#141210}
 .mark svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#live{display:none;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
-#live span{color:var(--mu);font-size:14px;overflow:hidden;text-overflow:ellipsis}
-#live b{font-size:18px;font-weight:500;color:var(--gold)}
-.bar.live #brand{display:none}.bar.live #live{display:flex}
-#find{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;background:var(--s1)}
-#find svg{width:18px;height:18px;fill:none;stroke:var(--tx);stroke-width:2;stroke-linecap:round}
-@media(min-width:1000px){#find{display:none}}
+.in-calc .mark{display:none}
+#live{display:none;margin-left:auto;font-size:17px;font-weight:500;color:var(--gold);white-space:nowrap}
+.bar.live #live{display:block}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(16px,3vw)}
 </style>
 <div class="bar" id="bar"><div class="bi">
-  <span id="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 14l5-5 3 3 6-6M12 6h5v5"/></svg></span>Investment calculator</span>
-  <p id="live"><span id="lvl"></span><b id="lvv"></b></p>
-  <button type="button" id="find" aria-label="Search calculators" aria-haspopup="dialog"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
+  <button type="button" id="back" aria-label="Back to all calculators"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg>All</button>
+  <span id="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 14l5-5 3 3 6-6M12 6h5v5"/></svg></span><span id="bt">Investment calculator</span></span>
+  <b id="live"></b>
 </div></div>
 
 <style>
-.app{display:grid;max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
-#side{display:none}
-@media(min-width:1000px){
-  .app{grid-template-columns:250px minmax(0,1fr);column-gap:36px}
-  #side{display:block;position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto;padding:22px 4px 28px 0;scrollbar-width:thin}
-}
-#sq,#mq{display:block;width:100%;height:46px;padding:0 14px 0 40px;border:1px solid var(--ln);border-radius:12px;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a39f97' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='M14 14l4 4'/%3E%3C/svg%3E") 13px 50%/17px no-repeat;font-size:16px;outline:0}
-#sq:focus,#mq:focus{border-color:var(--gold)}
-.grp h3{font-size:13px;font-weight:500;color:var(--mu);margin:22px 0 6px 10px}
-.grp a{display:block;padding:9px 10px;border-radius:10px;color:var(--soft);text-decoration:none}
-.grp a b{display:block;font-weight:500;font-size:15px;color:var(--tx)}
-.grp a span{display:block;font-size:13px;color:var(--mu);line-height:1.35}
-.grp a:hover{background:var(--s1)}
-.grp a[aria-current=page]{background:var(--s2)}
-.grp a[aria-current=page] b{color:var(--gold)}
-.none{color:var(--mu);margin:22px 10px}
+#home{padding-top:26px;padding-bottom:12px}
+#home h1{font-size:clamp(30px,6vw,40px);letter-spacing:-.02em}
+#home .lead{color:var(--mu);margin-top:8px;font-size:16px}
+#q{display:block;width:100%;max-width:520px;height:48px;margin-top:20px;padding:0 14px 0 42px;border:1px solid var(--ln);border-radius:14px;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a39f97' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='M14 14l4 4'/%3E%3C/svg%3E") 14px 50%/18px no-repeat;font-size:16px;outline:0}
+#q:focus{border-color:var(--gold)}
+.feat{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:22px;border-radius:20px;background:var(--gold);color:#141210;text-decoration:none}
+.feat b{display:block;font-size:22px;font-weight:600}
+.feat span{display:block;margin-top:4px;font-size:15px}
+.feat svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.grp h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:30px 0 12px}
+.grp h2 svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tiles a{display:block;min-height:84px;padding:14px 16px;border:1px solid var(--ln);border-radius:16px;background:var(--s1);color:var(--tx);text-decoration:none}
+.tiles a:hover{border-color:var(--s3)}
+.tiles b{display:block;font-size:16px;font-weight:500}
+.tiles span{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--mu)}
+.none{color:var(--mu);margin-top:24px}
 </style>
-<div class="app">
-<aside id="side" aria-label="All calculators">
-  <input id="sq" type="search" placeholder="Search 32 calculators" aria-label="Search calculators" autocomplete="off">
-  <nav id="sl" class="grp"></nav>
-</aside>
-<div>
-
-<style>
-.intro{padding-top:26px;padding-bottom:18px}
-#kind{color:var(--gold);font-size:14px;font-weight:500}
-h1{font-size:clamp(30px,5.5vw,40px);letter-spacing:-.02em;margin-top:6px}
-#d{color:var(--mu);margin-top:10px;max-width:62ch;font-size:15px}
-#sib{display:flex;gap:8px;margin-top:18px}
-#sib a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ln);color:var(--soft);text-decoration:none;font-size:15px}
-#sib a[aria-current=page]{border-color:var(--gold);color:var(--gold)}
-</style>
-<section class="intro" id="intro">
-  <p id="kind">Investing</p>
-  <h1 id="t">Compare investments</h1>
-  <p id="d"></p>
-  <nav id="sib" class="scroll" aria-label="Calculators in this group"></nav>
+<section id="home" class="w">
+  <h1>Investment calculator</h1>
+  <p class="lead">32 calculators for Indian investors. Pick one to start.</p>
+  <input id="q" type="search" placeholder="Search: SIP, PPF, XIRR, tax…" aria-label="Search calculators" autocomplete="off">
+  <a class="feat" id="feat" href="#compare"><div><b>Compare investments</b><span>Equity vs FD vs PPF vs gold, after tax</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div id="grid" class="grp"></div>
 </section>
 
 <style>
-main{display:grid;gap:14px;padding-bottom:28px}
-@media(min-width:1180px){
-  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"f h" "m h";column-gap:18px;align-items:start}
-  main.hasc{grid-template-areas:"f h" "f c"}
-  #hero{grid-area:h}#f{grid-area:f}#more{grid-area:m}#cmp{grid-area:c}
-  main:not(.hasc) #hero{position:sticky;top:78px}
-}
+#calcv{padding-top:20px;padding-bottom:20px}
+#d{color:var(--mu);font-size:15px;max-width:66ch}
+.lay{display:grid;gap:14px;margin-top:16px}
+@media(min-width:960px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#hero{position:sticky;top:76px}.lay>#f{grid-column:1;grid-row:1 / span 3}#hero,#cmp,#more{grid-column:2}.lay:has(#cmp:not([hidden])) #hero{position:static}}
 .card{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:clamp(18px,2.4vw,26px)}
-.hv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 #bl{color:var(--mu);font-size:15px}
-#bv{font-size:clamp(36px,8vw,50px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-top:8px;overflow-wrap:anywhere}
+#bv{font-size:clamp(38px,9vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.03em;margin-top:8px;overflow-wrap:anywhere}
 #bs{min-height:1.5em;margin-top:4px;color:var(--gold);font-size:15px;font-weight:500}
-#dn{width:clamp(76px,20vw,104px);height:auto;display:block}
-#dn circle{fill:none;stroke-width:4}
-#dn .d1{stroke:var(--gold)}#dn .d0{stroke:var(--stone)}
-#lg,#rows{margin:18px 0 0}
-#lg div,#rows div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-top:1px solid var(--ln);font-size:15px}
+.sb{display:flex;height:8px;margin-top:18px;border-radius:4px;overflow:hidden;background:var(--gold)}
+.sb i{background:var(--stone)}
+#lg,#rows{margin:14px 0 0}
+#lg div,#rows div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--ln);font-size:15px}
+#lg div:first-child{border-top:0}
 #lg dt{display:flex;align-items:center;gap:9px;color:var(--mu)}
 #rows dt{color:var(--mu)}
 #lg dd,#rows dd{margin:0;font-weight:500;text-align:right}
 .br{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px;font-size:15px}
 .br span{color:var(--mu)}
-.br div{height:6px;border-radius:3px;background:var(--s3)}
-.br i{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.br div{height:8px;border-radius:4px;background:var(--s3)}
+.br i{display:block;height:100%;border-radius:4px;background:var(--gold)}
 .br+.br i{background:var(--stone)}
-.act{display:flex;gap:10px;margin-top:20px}
-.act button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;height:46px;padding:0 14px;border:1px solid var(--s3);border-radius:12px;background:transparent;font-weight:500;font-size:15px}
-.act button:first-child{background:var(--gold);border-color:var(--gold);color:#141210}
-.act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5}
 
-#cmp h2{font-size:19px}
+#cmp h2{font-size:18px}
 #cmp .sub{color:var(--mu);font-size:14px;margin-top:4px}
-#cl{margin-top:8px}
+#cl{margin-top:6px}
 .cr{padding:14px 0;border-top:1px solid var(--ln)}
 .cr:first-child{border-top:0}
-.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .ct b{font-weight:500}
-.ct span{text-align:right;white-space:nowrap}
-.ct strong{display:block;font-weight:500}
+.ct strong{font-weight:500;white-space:nowrap}
 .top .ct strong{color:var(--gold)}
-.ct small{display:block;font-size:13px;color:var(--mu)}
 .cn{margin-top:2px;font-size:13px;color:var(--mu)}
-.cb{position:relative;display:flex;height:6px;margin-top:10px;border-radius:3px;background:var(--s3)}
-.cb i{height:100%}
-.cb .iv{background:var(--stone);border-radius:3px 0 0 3px}
-.cb .rt{background:var(--gold);border-radius:0 3px 3px 0}
+.cb{position:relative;display:flex;height:8px;margin-top:10px;border-radius:4px;background:var(--s3)}
+.cb .iv{background:var(--stone);border-radius:4px 0 0 4px}
+.cb .rt{background:var(--gold);border-radius:0 4px 4px 0}
 .cb::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--be);border-left:1.5px dashed var(--tx)}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mu)}
 .key span{display:flex;align-items:center;gap:8px}
 .dash{width:0;height:14px;border-left:1.5px dashed var(--tx)}
 
-#f{padding-block:6px}
-.in{padding:18px 0;border-top:1px solid var(--ln)}
+#f{padding-block:8px}
+.in{padding:16px 0;border-top:1px solid var(--ln)}
 .in:first-child{border-top:0}
 .in .l{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .in label,.lab{color:var(--soft);font-size:15px}
-.box{display:flex;align-items:center;gap:4px;flex:none;width:9em;height:46px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--s2);transition:border-color var(--fast)}
+.box{display:flex;align-items:center;gap:4px;flex:none;width:8.6em;height:46px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--s2)}
 .box:focus-within{border-color:var(--gold)}
 .box input{width:100%;height:100%;border:0;background:none;padding:0;text-align:right;font-size:18px;font-weight:500;outline:0}
 .box span{color:var(--mu)}
-.sr{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:12px}
-.st{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ln);border-radius:50%;background:transparent;font-size:20px;line-height:1;color:var(--soft);transition:transform var(--press) var(--ease),background var(--fast)}
-.st:active{background:var(--s2)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--s3) 0)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:var(--gold);border:4px solid var(--s1);box-shadow:0 0 0 1px var(--gold);transition:transform var(--fast) var(--ease)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
-input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--s3) 0)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:4px solid var(--s1)}
-.mm{display:flex;justify-content:space-between;gap:8px;margin:0 56px;font-size:13px;color:var(--mu)}
-.mm small{font-size:13px;color:var(--gold)}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px;margin-top:12px;padding:4px;border-radius:12px;background:var(--s2)}
+.in small{display:block;text-align:right;font-size:13px;color:var(--gold);min-height:0}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--s3) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid var(--s1);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--s3) 0)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:4px solid var(--s1)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:4px;margin-top:10px;padding:4px;border-radius:12px;background:var(--s2)}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;margin:0}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;height:100%;padding:8px 10px;border-radius:9px;text-align:center;font-size:15px;line-height:1.2;color:var(--soft);transition:background var(--fast),color var(--fast)}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:42px;height:100%;padding:8px 10px;border-radius:9px;text-align:center;font-size:15px;line-height:1.2;color:var(--soft)}
 .seg input:checked+span{background:var(--s3);color:var(--gold);font-weight:500}
 .seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+details.adv{border-top:1px solid var(--ln)}
+details.adv summary,#more summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;list-style:none;color:var(--soft);font-size:15px}
+details.adv summary::-webkit-details-marker,#more summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg) translateY(-3px);transition:transform var(--fast)}
+details[open]>summary::after{transform:rotate(-135deg) translateY(-3px)}
+.acts{display:flex;gap:10px;padding:12px 0 6px;border-top:1px solid var(--ln)}
+.acts button{flex:1 1 0;height:44px;border:1px solid var(--s3);border-radius:12px;background:transparent;font-size:15px;color:var(--soft)}
 
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--s2)}
-.tabs button{height:42px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--soft);font-size:15px}
-.tabs button[aria-selected=true]{background:var(--s3);color:var(--gold);font-weight:500}
-#cap{margin-top:16px;min-height:3.4em}
+#more{padding-block:6px}
+#more summary{font-size:16px;color:var(--tx);font-weight:500}
+#cap{min-height:3.2em}
 #cap span{display:block;color:var(--mu);font-size:14px}
-#cap b{font-size:26px;font-weight:400;letter-spacing:-.02em}
-.cv{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:10px;border-bottom:1px solid var(--ln)}
+#cap b{font-size:24px;font-weight:400}
+.cv{display:flex;align-items:flex-end;gap:3px;height:170px;margin-top:10px;border-bottom:1px solid var(--ln)}
 .cv div{flex:1;display:flex;align-items:flex-end;min-height:2px;background:var(--gold);border-radius:3px 3px 0 0;overflow:hidden;cursor:pointer;transition:opacity var(--fast)}
 .cv.sel div:not(.on){opacity:.3}
 .cv i{display:block;width:100%;background:var(--stone)}
-.cx{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--mu)}
-table{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px}
+.cx{display:flex;justify-content:space-between;margin:6px 0 4px;font-size:13px;color:var(--mu)}
+table{width:100%;margin:14px 0 10px;border-collapse:collapse;font-size:15px}
 th,td{padding:10px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:400;color:var(--mu)}
 tbody tr:last-child td{color:var(--gold);border-bottom:0}
 @media(max-width:600px){th,td{padding:9px 5px;font-size:14px}}
 </style>
-<main id="main">
-  <section id="hero" class="card" aria-label="Result">
-    <div class="hv">
-      <div><p id="bl"></p><p id="bv"></p><p id="bs"></p></div>
-      <svg id="dn" viewBox="0 0 42 42" aria-hidden="true"><circle class="d1" cx="21" cy="21" r="15.915"/><circle class="d0" cx="21" cy="21" r="15.915" transform="rotate(-90 21 21)"/></svg>
-    </div>
-    <dl id="lg"></dl>
-    <div id="bars"></div>
-    <dl id="rows"></dl>
-    <div class="act"><button type="button" id="copy">Copy summary</button><button type="button" id="reset">Reset inputs</button></div>
-  </section>
-  <section id="cmp" class="card" aria-labelledby="cmpt" hidden>
-    <h2 id="cmpt">Side by side</h2>
-    <p class="sub">Value after tax at your slab, highest first.</p>
-    <div id="cl"></div>
-    <div class="key"><span><i class="sw b"></i>You invest</span><span><i class="sw g"></i>Returns after tax</span><span><i class="dash"></i><em id="bek" style="font-style:normal"></em></span></div>
-  </section>
-  <form id="f" class="card" autocomplete="off"></form>
-  <section id="more" class="card" aria-label="Details">
-    <div class="tabs" role="tablist"><button type="button" role="tab" id="tg" aria-selected="true">Growth</button><button type="button" role="tab" id="tt" aria-selected="false">Year by year</button></div>
-    <div id="pg" role="tabpanel"><p id="cap"></p><div id="chart"></div></div>
-    <div id="pt" role="tabpanel" hidden><div class="scroll"><table id="tbl"></table></div></div>
-  </section>
-</main>
+<section id="calcv" class="w" hidden>
+  <p id="d"></p>
+  <div class="lay">
+    <section id="hero" class="card" aria-label="Result" aria-live="polite">
+      <p id="bl"></p><p id="bv"></p><p id="bs"></p>
+      <div id="split"></div>
+      <div id="bars"></div>
+      <dl id="rows"></dl>
+    </section>
+    <form id="f" class="card" autocomplete="off"></form>
+    <section id="cmp" class="card" aria-labelledby="cmpt" hidden>
+      <h2 id="cmpt">Side by side, after tax</h2>
+      <div id="cl"></div>
+      <div class="key"><span><i class="sw b"></i>You invest</span><span><i class="sw g"></i>Returns after tax</span><span><i class="dash"></i><em id="bek" style="font-style:normal"></em></span></div>
+    </section>
+    <details id="more" class="card"><summary>Growth and year-by-year table</summary><p id="cap"></p><div id="chart"></div><div class="scroll"><table id="tbl"></table></div></details>
+  </div>
+</section>
 
 <style>
-footer{padding:4px 0 40px;color:var(--mu);font-size:13px}
+footer{padding:16px 0 40px;color:var(--mu);font-size:13px}
 footer p{max-width:78ch}
 </style>
-<footer>
-  <p>Rates checked 20 Dec 2026. Small savings rates are for Oct–Dec 2026; the government resets them every quarter, so every rate can be edited. Market returns are assumptions, not promises, and tax is worked out roughly at the end. EPF uses 8.25% for FY 2025-26; tax uses FY 2026-27 rules. For planning only, not financial advice.</p>
+<footer class="w">
+  <p>Rates checked 20 Dec 2026. Small savings rates are for Oct–Dec 2026; the government resets them every quarter, so every rate can be edited. Market returns are assumptions, not promises, and tax is worked out roughly. For planning only, not financial advice.</p>
 </footer>
-</div>
-</div>
-
-<style>
-#bn{display:none}
-@media(max-width:999px){
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-  #bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--s1);border-top:1px solid var(--ln)}
-  #bn button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;border-radius:12px;background:transparent;color:var(--mu);font-size:12.5px}
-  #bn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  #bn button[aria-current=true]{color:var(--gold)}
-}
-dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:min(560px,calc(100% - 32px));max-width:none;height:min(820px,calc(100% - 48px));max-height:none;border-radius:20px;border:1px solid var(--ln);overflow:auto}
-dialog[open]{animation:pop var(--base) var(--ease)}
-dialog::backdrop{background:#000b}
-@keyframes pop{from{opacity:0;transform:translateY(16px)}}
-@media(max-width:600px){dialog{width:100%;height:88%;margin:auto 0 0;border-radius:20px 20px 0 0;border-width:1px 0 0}}
-.mh{position:sticky;top:0;z-index:1;background:var(--bg);padding:16px 16px 6px}
-.mh div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.mh h2{font-size:22px}
-#mx{width:44px;height:44px;padding:0;border:1px solid var(--ln);border-radius:50%;background:var(--s1);font-size:22px;line-height:1}
-#ml{padding:0 6px 28px}
-</style>
-<nav id="bn" aria-label="Calculator groups">
-  <button type="button" data-cat="Investing"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Invest</button>
-  <button type="button" data-cat="Safe savings"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Save</button>
-  <button type="button" data-cat="Retirement"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2"/></svg>Retire</button>
-  <button type="button" data-cat="Other tools"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Tax &amp; more</button>
-</nav>
-<dialog id="menu" aria-labelledby="mt">
-  <div class="mh">
-    <div><h2 id="mt">All calculators</h2><button type="button" id="mx" aria-label="Close">×</button></div>
-    <input id="mq" type="search" placeholder="Search 32 calculators" aria-label="Search calculators" autocomplete="off">
-  </div>
-  <nav id="ml" class="grp"></nav>
-</dialog>
 
 <script>
 {
@@ -420,47 +354,39 @@ const ORDER=['compare', 'sip', 'lumpsum', 'swp', 'stp', 'xirr', 'goal', 'delay',
 C.sort((p,q)=>ORDER.indexOf(p.id)-ORDER.indexOf(q.id));
 /*end*/
 const CATS=[...new Set(C.map(c=>c.cat))];
-const B={compare:'Equity vs FD vs PPF and more',sip:'Grow a monthly investment',lumpsum:'Grow a one-time investment',swp:'Monthly income from a corpus',stp:'Debt fund to equity, monthly',xirr:'Your real SIP return',goal:'Monthly SIP to reach a goal',delay:'What waiting costs you',cagr:'Yearly growth rate',stock:'Gain on shares with dividends',dividend:'Yearly income from a stock',cg:'Tax when you sell',ppf:'15-year tax-free savings',nsc:'5-year savings certificate',kvp:'Doubles your money',ssy:'Savings for a daughter',scss:'Quarterly income at 60+',pomis:'Fixed monthly income',fd:'Bank fixed deposit',rd:'Monthly deposit, fixed rate',td:'Post office fixed deposit',epf:'Provident fund at retirement',nps:'Corpus and pension',retire:'What you need to retire',gratuity:'Payout when you leave a job',tax:'Old vs new regime',hra:'Tax-free rent allowance',emi:'Monthly loan payment',gst:'Add or remove GST',inflation:'Future cost of things',si:'Interest on principal only',ci:'Interest on interest'};
-const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const GN={'Investing':'Invest','Safe savings':'Save safely','Retirement':'Retire','Other tools':'Tax, loans and more'};
+const GI={'Investing':'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>','Safe savings':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>','Retirement':'<path d="M6 3h12M6 21h12M7 3v2a5 5 0 0 0 10 0V3M7 21v-2a5 5 0 0 1 10 0v2"/>','Other tools':'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'};
+const B={compare:'Equity vs FD vs PPF and more',sip:'Grow a monthly investment',lumpsum:'Grow a one-time investment',swp:'Monthly income from savings',stp:'Debt fund to equity, monthly',xirr:'Your real SIP return',goal:'Monthly SIP for a goal',delay:'What waiting costs you',cagr:'Yearly growth rate',stock:'Gain on shares with dividends',dividend:'Yearly income from a stock',cg:'Tax when you sell',ppf:'15-year tax-free savings',nsc:'5-year savings certificate',kvp:'Doubles your money',ssy:'Savings for a daughter',scss:'Quarterly income at 60+',pomis:'Fixed monthly income',fd:'Bank fixed deposit',rd:'Monthly deposit, fixed rate',td:'Post office fixed deposit',epf:'Provident fund at retirement',nps:'Corpus and pension',retire:'What you need to retire',gratuity:'Payout when you leave a job',tax:'Old vs new regime',hra:'Tax-free rent allowance',emi:'Monthly loan payment',gst:'Add or remove GST',inflation:'Future cost of things',si:'Interest on principal only',ci:'Interest on interest'};
+// inputs most people can leave alone go under "More settings"
+const ADV={compare:['e','g','f','inf'],retire:['r','p','s','i'],goal:['i','s'],epf:['h','r','b'],nps:['p','q'],tax:['hra','hl','o','n'],stp:['d'],swp:[],sip:['s'],ssy:['a'],cg:['u'],stock:['dv']};
 const find=id=>C.find(c=>c.id==id);
 const isSel=x=>Array.isArray(x[3]);
 const fid=(c,k)=>`i-${c.id}-${k}`;
 const num=s=>parseFloat(String(s).replace(/[^0-9.\-]/g,''));
 const show=(x,n)=>x[6]==M?Number(n).toLocaleString('en-IN',{maximumFractionDigits:2}):String(+(+n).toFixed(4));
-const cs=x=>x>=1e7?'₹'+ +(x/1e7).toFixed(2)+' Cr':x>=1e5?'₹'+ +(x/1e5).toFixed(2)+' L':'₹'+x.toLocaleString('en-IN');
-const lab=(x,n)=>x[6]==M?cs(n):n+(x[6]=='%'?'%':' '+x[6]);
 const clamp=(x,n)=>Math.min(x[4],Math.max(x[3],isFinite(n)?n:x[2]));
-const slug=k=>'g-'+k.toLowerCase().replace(/\W+/g,'-');
-let S={id:'compare',v:{}},tab='g',last=null;
+let S={id:'',v:{}},last=null;
 try{const s=JSON.parse(localStorage.getItem('investment-calc'));if(s&&s.v)S=s}catch(e){}
 const save=()=>{try{localStorage.setItem('investment-calc',JSON.stringify(S))}catch(e){}};
 
-// one list, drawn in the desktop sidebar and in the phone sheet
-function list(el,q,pre){
-  el.innerHTML=CATS.map(k=>{
-    const L=C.filter(c=>c.cat==k&&(!q||(c.n+' '+c.id+' '+B[c.id]+' '+k).toLowerCase().includes(q)));
-    return L.length?`<h3 id="${pre}${slug(k)}">${k}</h3>${L.map(c=>`<a href="#${c.id}"${c.id==S.id?' aria-current="page"':''}><b>${c.n}</b><span>${B[c.id]}</span></a>`).join('')}`:'';
-  }).join('')||'<p class="none">Nothing matches. Try SIP, XIRR, PPF or tax.</p>';
+function home(q){
+  $('#feat').hidden=!!q;
+  $('#grid').innerHTML=CATS.map(k=>{
+    const L=C.filter(c=>c.cat==k&&(q||c.id!='compare')&&(!q||(c.n+' '+c.id+' '+B[c.id]+' '+k).toLowerCase().includes(q)));
+    return L.length?`<h2><svg viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>${GN[k]}</h2><div class="tiles">${L.map(c=>`<a href="#${c.id}"><b>${c.n}</b><span>${B[c.id]}</span></a>`).join('')}</div>`:'';
+  }).join('')||'<p class="none">Nothing matches. Try SIP, PPF, XIRR or tax.</p>';
 }
-function intro(c){
-  $('#t').textContent=c.n;$('#kind').textContent=c.cat;$('#d').textContent=c.d;
-  $('#sib').innerHTML=C.filter(x=>x.cat==c.cat).map(x=>`<a href="#${x.id}"${x.id==c.id?' aria-current="page"':''}>${x.n}</a>`).join('');
-  const cur=$('#sib [aria-current]'),nav=$('#sib');
-  if(cur)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-16;
-  document.querySelectorAll('#bn button').forEach(b=>b.setAttribute('aria-current',b.dataset.cat==c.cat));
-  list($('#sl'),$('#sq').value.trim().toLowerCase(),'s');
+function field(c,x,sv){
+  const[k,l,def]=x,val=sv[k]??def,id=fid(c,k);
+  if(isSel(x))return`<div class="in"><p class="lab" id="lb-${id}">${l}</p><div class="seg" role="radiogroup" aria-labelledby="lb-${id}">${x[3].map(([o,t])=>`<label><input type="radio" name="${id}" value="${o}" data-k="${k}"${o==val?' checked':''}><span>${t}</span></label>`).join('')}</div></div>`;
+  const[,,,mn,mx,st,u,sm=mx]=x; // sm: slider-only max so huge allowed ranges stay draggable
+  return`<div class="in"><div class="l"><label for="${id}">${l}</label><div class="box">${u==M?'<span>₹</span>':''}<input id="${id}" data-k="${k}" type="text" inputmode="decimal" value="${show(x,val)}">${u!=M?`<span>${u}</span>`:''}</div></div><input type="range" id="r-${id}" data-k="${k}" aria-label="${l}" min="${mn}" max="${sm}" step="${st}" value="${clamp(x,num(val))}"><small id="h-${id}"></small></div>`;
 }
 function form(){
-  const c=find(S.id),sv=S.v[c.id]||{};
-  intro(c);
-  $('#f').innerHTML=c.i.map(x=>{
-    const[k,l,def]=x,val=sv[k]??def,id=fid(c,k);
-    if(isSel(x))return`<div class="in"><p class="lab" id="lb-${id}">${l}</p><div class="seg" role="radiogroup" aria-labelledby="lb-${id}">${x[3].map(([o,t])=>`<label><input type="radio" name="${id}" value="${o}" data-k="${k}"${o==val?' checked':''}><span>${t}</span></label>`).join('')}</div></div>`;
-    const[,,,mn,mx,st,u,sm=mx]=x; // sm: slider-only max so huge allowed ranges stay draggable
-    return`<div class="in"><div class="l"><label for="${id}">${l}</label><div class="box">${u==M?'<span>₹</span>':''}<input id="${id}" data-k="${k}" type="text" inputmode="decimal" value="${show(x,val)}">${u!=M?`<span>${u}</span>`:''}</div></div>
-<div class="sr"><button type="button" class="st" data-k="${k}" data-d="-1" aria-label="Decrease ${l}">−</button><input type="range" id="r-${id}" data-k="${k}" aria-label="${l}" min="${mn}" max="${sm}" step="${st}" value="${clamp(x,num(val))}"><button type="button" class="st" data-k="${k}" data-d="1" aria-label="Increase ${l}">+</button></div>
-<div class="mm"><span>${lab(x,mn)}</span><small id="h-${id}"></small><span>${lab(x,sm)}${sm<mx?'+':''}</span></div></div>`;
-  }).join('');
+  const c=find(S.id),sv=S.v[c.id]||{},adv=ADV[c.id]||[];
+  const basic=c.i.filter(x=>!adv.includes(x[0])),extra=c.i.filter(x=>adv.includes(x[0]));
+  $('#bt').textContent=c.n;$('#d').textContent=c.d;
+  $('#f').innerHTML=basic.map(x=>field(c,x,sv)).join('')+(extra.length?`<details class="adv"><summary>More settings</summary>${extra.map(x=>field(c,x,sv)).join('')}</details>`:'')+'<div class="acts"><button type="button" id="copy">Copy result</button><button type="button" id="reset">Reset</button></div>';
   calc();
 }
 function vals(c){
@@ -476,33 +402,30 @@ function calc(){
     if(x[6]==M)document.getElementById('h-'+id).textContent=v[x[0]]>=1e5?sh(v[x[0]]):''}
   const[bl,bv]=o.big,isn=typeof bv=='number';
   $('#bl').textContent=bl;$('#bv').textContent=isn?inr(bv):bv;$('#bs').textContent=isn&&Math.abs(bv)>=1e5?sh(bv):'';
-  $('#lvl').textContent=c.n;$('#lvv').textContent=isn?sh(bv):bv;
+  $('#live').textContent=isn?sh(bv):bv;
   const sp=o.split;
-  $('#dn').style.display=sp?'':'none';
-  if(sp)$('#dn .d0').setAttribute('stroke-dasharray',`${Math.min(100,Math.max(0,sp[0][1])/Math.max(sp[0][1]+sp[1][1],1)*100)} 100`);
-  $('#lg').innerHTML=sp?sp.map(([l,x],j)=>`<div><dt><i class="sw ${j?'g':'b'}"></i>${l}</dt><dd>${inr(x)}</dd></div>`).join(''):'';
+  $('#split').innerHTML=sp?`<div class="sb"><i style="width:${Math.min(100,Math.max(0,sp[0][1])/Math.max(sp[0][1]+sp[1][1],1)*100)}%"></i></div><dl id="lg">${sp.map(([l,x],j)=>`<div><dt><i class="sw ${j?'g':'b'}"></i>${l}</dt><dd>${inr(x)}</dd></div>`).join('')}</dl>`:'';
   const bars=o.bars||[],bm=Math.max(1,...bars.map(b=>b[1]));
   $('#bars').innerHTML=bars.map(([l,x])=>`<div class="br"><span>${l}</span><div><i style="width:${x/bm*100}%"></i></div><b>${inr(x)}</b></div>`).join('');
   $('#rows').innerHTML=(o.rows||[]).map(([l,x])=>`<div><dt>${l}</dt><dd>${x}</dd></div>`).join('');
   const cm=o.cmp;
-  $('#cmp').hidden=!cm;$('#main').classList.toggle('hasc',!!cm);
+  $('#cmp').hidden=!cm;
   if(cm){
     const mx=Math.max(cm.be,...cm.L.map(x=>x.post));
     $('#cl').style.setProperty('--be',cm.be/mx*100+'%');
     $('#bek').textContent=`Inflation needs ${sh(cm.be)}`;
-    $('#cl').innerHTML=cm.L.map((x,j)=>`<div class="cr${j?'':' top'}"><div class="ct"><b>${x.n}</b><span><strong>${sh(x.post)}</strong><small>${sh(x.pre)} before tax</small></span></div><p class="cn">${x.note}</p><div class="cb"><i class="iv" style="width:${Math.min(x.inv,x.post)/mx*100}%"></i><i class="rt" style="width:${Math.max(0,x.post-x.inv)/mx*100}%"></i></div></div>`).join('');
+    $('#cl').innerHTML=cm.L.map((x,j)=>`<div class="cr${j?'':' top'}"><div class="ct"><b>${x.n}</b><strong>${sh(x.post)}</strong></div><p class="cn">${x.note}</p><div class="cb"><i class="iv" style="width:${Math.min(x.inv,x.post)/mx*100}%"></i><i class="rt" style="width:${Math.max(0,x.post-x.inv)/mx*100}%"></i></div></div>`).join('');
   }
   const t=o.t,ch=o.ch||[],hasT=!!(t&&t.r.length),hasC=ch.length>1;
   $('#more').hidden=!hasT;
-  $('#tg').hidden=!hasC;
   if(hasT){
     const cmx=Math.max(1,...ch.map(x=>x[1]));
     $('#chart').innerHTML=hasC?`<div class="cv">${ch.map(([b,tt],j)=>`<div data-j="${j}" style="height:${Math.max(0,tt)/cmx*100}%"><i style="height:${Math.min(1,Math.max(0,b)/Math.max(tt,1))*100}%"></i></div>`).join('')}</div><div class="cx"><span>${t.h[0]} ${t.r[0][0]}</span><span>${t.h[0]} ${t.r.at(-1)[0]}</span></div>`:'';
+    $('#cap').hidden=!hasC;
     $('#tbl').innerHTML=`<thead><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
   }
   last={c,v,o};
   if(hasC)cap(ch.length-1,true);
-  setTab(hasC?tab:'t');
 }
 function cap(j,quiet){
   const{o}=last,[b,tt]=o.ch[j],sp=o.split;
@@ -510,15 +433,12 @@ function cap(j,quiet){
   $('.cv').classList.toggle('sel',!quiet);
   document.querySelectorAll('.cv div').forEach((d,i)=>d.classList.toggle('on',i==j));
 }
-function setTab(k){
-  $('#tg').setAttribute('aria-selected',k=='g');$('#tt').setAttribute('aria-selected',k=='t');
-  $('#pg').hidden=k!='g';$('#pt').hidden=k!='t';
-}
-function open(id,nav){
-  if(!find(id))id='compare';S.id=id;
-  form();save();
-  // fade only on switching calculators, never on first paint
-  if(nav){scrollTo(0,0);for(const el of [$('#intro'),$('#main')]){el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')}}
+function route(fadeIn){
+  const id=location.hash.slice(1),c=find(id);
+  document.body.classList.toggle('in-calc',!!c);
+  $('#home').hidden=!!c;$('#calcv').hidden=!c;
+  if(c){S.id=id;save();form()}else{$('#bt').textContent='Investment calculator';$('#bar').classList.remove('live')}
+  if(fadeIn){scrollTo(0,0);const el=c?$('#calcv'):$('#home');el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')}
 }
 function store(c,k,val){(S.v[c.id]??={})[k]=val;save();calc()}
 
@@ -531,50 +451,33 @@ F.addEventListener('input',e=>{
   const n=num(el.value);if(isFinite(n))document.getElementById('r-'+id).value=n;
   store(c,k,isFinite(n)?n:x[2]);
 });
-F.addEventListener('click',e=>{
-  const b=e.target.closest('.st');if(!b)return;
-  const c=find(S.id),k=b.dataset.k,x=c.i.find(y=>y[0]==k),id=fid(c,k);
-  const n=clamp(x,+(Math.round((clamp(x,num(document.getElementById(id).value))+x[5]*+b.dataset.d)/x[5])*x[5]).toFixed(4));
-  document.getElementById(id).value=show(x,n);document.getElementById('r-'+id).value=n;store(c,k,n);
-});
 F.addEventListener('focusin',e=>{if(e.target.type=='text')e.target.select()});
-F.addEventListener('focusout',e=>{const el=e.target;if(el.type!='text')return;const c=find(S.id),x=c.i.find(y=>y[0]==el.dataset.k),n=clamp(x,num(el.value));el.value=show(x,n);store(c,x[0],n)});
+F.addEventListener('focusout',e=>{const el=e.target;if(el.type!='text'||!el.dataset.k)return;const c=find(S.id),x=c.i.find(y=>y[0]==el.dataset.k),n=clamp(x,num(el.value));el.value=show(x,n);store(c,x[0],n)});
 F.addEventListener('submit',e=>e.preventDefault());
-$('#tg').addEventListener('click',()=>setTab(tab='g'));
-$('#tt').addEventListener('click',()=>setTab(tab='t'));
-$('#chart').addEventListener('click',e=>{const d=e.target.closest('[data-j]');if(d)cap(+d.dataset.j)});
-$('#reset').addEventListener('click',()=>{delete S.v[S.id];save();form()});
 let copyT;
-$('#copy').addEventListener('click',async e=>{
-  const{c,v,o}=last,L=[c.n+' calculator'],b=e.currentTarget;
+F.addEventListener('click',async e=>{
+  if(e.target.id=='reset'){delete S.v[S.id];save();return form()}
+  if(e.target.id!='copy')return;
+  const{c,v,o}=last,L=[c.n],b=e.target;
   for(const x of c.i)L.push(`${x[1]}: ${isSel(x)?x[3].find(y=>y[0]==v[x[0]])?.[1]:x[6]==M?inr(v[x[0]]):v[x[0]]+' '+x[6]}`);
   L.push('',`${o.big[0]}: ${typeof o.big[1]=='number'?inr(o.big[1]):o.big[1]}`);
   for(const[l,x]of[...(o.split||[]),...(o.bars||[])])L.push(`${l}: ${inr(x)}`);
   for(const[l,x]of o.rows||[])L.push(`${l}: ${x}`);
-  if(o.cmp){L.push('','After tax:');for(const x of o.cmp.L)L.push(`${x.n}: ${inr(x.post)} (${inr(x.pre)} before tax)`)}
-  try{await navigator.clipboard.writeText(L.join('\n'));b.innerHTML=CHECK+'Copied'}catch(_){b.textContent='Copy blocked here'}
-  clearTimeout(copyT);copyT=setTimeout(()=>b.textContent='Copy summary',1200);
+  if(o.cmp){L.push('','After tax:');for(const x of o.cmp.L)L.push(`${x.n}: ${inr(x.post)}`)}
+  try{await navigator.clipboard.writeText(L.join('\n'));b.textContent='Copied'}catch(_){b.textContent='Copy blocked here'}
+  clearTimeout(copyT);copyT=setTimeout(()=>b.textContent='Copy result',1200);
 });
-const dlg=$('#menu');
-function sheet(cat){
-  $('#mq').value='';list($('#ml'),'','m');
-  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
-  const h=cat&&document.getElementById('m'+slug(cat));
-  dlg.scrollTop=h?h.offsetTop-$('.mh').offsetHeight-8:0;
-}
-$('#find').addEventListener('click',()=>{sheet();$('#mq').focus()});
-$('#bn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sheet(b.dataset.cat)});
-$('#mx').addEventListener('click',()=>dlg.close());
-$('#mq').addEventListener('input',e=>list($('#ml'),e.target.value.trim().toLowerCase(),'m'));
-$('#sq').addEventListener('input',e=>list($('#sl'),e.target.value.trim().toLowerCase(),'s'));
-$('#ml').addEventListener('click',e=>{if(e.target.closest('a'))dlg.close()});
-addEventListener('hashchange',()=>open(location.hash.slice(1),true));
-const heroObs=new IntersectionObserver(([e])=>$('#bar').classList.toggle('live',!e.isIntersecting&&e.boundingClientRect.top<0));
+$('#chart').addEventListener('click',e=>{const d=e.target.closest('[data-j]');if(d)cap(+d.dataset.j)});
+$('#back').addEventListener('click',()=>{location.hash=''});
+$('#q').addEventListener('input',e=>home(e.target.value.trim().toLowerCase()));
+addEventListener('hashchange',()=>route(true));
+const heroObs=new IntersectionObserver(([e])=>$('#bar').classList.toggle('live',document.body.classList.contains('in-calc')&&!e.isIntersecting&&e.boundingClientRect.top<0));
 heroObs.observe($('#hero'));
 
+home('');
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.v)S=d;const h=location.hash.slice(1);open(find(h)?h:S.id)};
+const start=d=>{if(d&&d.v)S=d;route(false)};
 hot?.ready?hot.ready(start):start(hot?.data??null);
 }
 </script>
